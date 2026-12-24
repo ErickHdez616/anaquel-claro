@@ -23,7 +23,16 @@ Entrega la pantalla al responsable. Pídele que muestre A004, explique el riesgo
 
 **Criterio para repetir.** Mide minutos actuales y decisiones corregidas o devueltas en una muestra equivalente de 20 claves. Repite con el método propuesto en otro corte. Compara tiempo, faltantes imprevistos y errores de cantidad o dinero. Suspende el uso si se acepta una condición desconocida, se omite una reserva o el dueño no puede reproducir la cuenta. No hay ahorro comprobado hasta medirlo.
 
+## Otra ronda sin inventario
+
+Para un grupo que ya sabe cuánto falta, usa la [hoja de seis artículos](https://erickhdez616.github.io/anaquel-claro/handout/). Calcula cada renglón como una compra aparte. Los cinco primeros dan S, N, S, N y empate. En el sexto pide la tarifa de entrega de N. Las etiquetas cuestan $48 MXN más envío o $61 MXN con entrega. Con $12 de envío gana N. Con $13 empatan. Con $14 gana S. No elijas mientras falte ese dato. Si la contraparte enseña a otra persona a hacer esta comprobación, registra qué dudas siguieron apareciendo y qué paso se podría retirar.
+
+La versión para imprimir deja respuestas en blanco aunque ya hayas completado las tarjetas. Conserva las cotizaciones ficticias, el cálculo a mano, la pregunta pendiente y el registro de tiempo y correcciones. No escribas datos de clientes.
+
 ## English
+
+**[Printable six-item exercise](https://erickhdez616.github.io/anaquel-claro/handout/?lang=en)**. Guide the first five choices together, then ask the owner to do the sixth alone. N needs MXN 48 plus an unknown fee. S needs MXN 61 with delivery. Ask for the fee before comparing. At MXN 13 they tie. Try 12 and 14, then explain what changed.
+
 
 **[Start the workshop](https://erickhdez616.github.io/anaquel-claro/?lang=en#workshop) · 30 minutes**
 

@@ -5,6 +5,8 @@ body,h1,h2,h3,p,blockquote{margin:0}
 [hidden]{display:none!important}
 .wrap{width:min(calc(100% - 76px),1130px);margin:0 auto}
 .bar{background:var(--paper);border-bottom:1px solid var(--line)}
+.guides{display:flex;flex-direction:column;min-width:min(100%,215px);align-items:stretch;gap:8px}
+.guides a{text-align:center;justify-content:center}
 .head,.row,.split,.brand,nav,.actions,.tools,.intro,.policy,.inputs,footer,.offer{display:flex;align-items:center;gap:12px}
 .split,.head,.intro,footer{justify-content:space-between}
 .head{min-height:75px}

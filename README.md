@@ -10,6 +10,12 @@ Una tienda necesita cinco tarjetas. El proveedor N vende doce a $8 cada una. El 
 
 **What I built.** A bilingual restocking worksheet for small shops. I compare pack sizes, freight, minimum quantities and arrival dates against one stock target, then show how a cash limit changes the proposed list. A separate AI exercise makes it possible to inspect every quoted value and practice withholding uncertain terms. The owner makes the final decision.
 
+## Cinco artículos y uno más
+
+Preparé una [hoja para imprimir](https://erickhdez616.github.io/anaquel-claro/handout/) en español y una [versión en inglés](https://erickhdez616.github.io/anaquel-claro/handout/?lang=en). Las primeras cinco decisiones se revisan en pareja. En la sexta, el responsable debe identificar un cargo desconocido, pedir una aclaración y comprobar si la respuesta cambia su elección. Hay una alternativa en papel y una instrucción para contrastar una oferta ficticia con IA.
+
+El ejercicio de efectivo separa el cálculo de los empaques del plan general de inventario. Comprobé 9,000 combinaciones de cantidad, tamaño y mínimo contra una búsqueda de paquetes enteros. En la sexta tarjeta probé los 5,001 importes de envío desde cero hasta $50 MXN, de centavo en centavo. El punto de empate es $13 MXN.
+
 ## Tres minutos en el mostrador
 
 1. Abre **A001**. Quedan 8 tarjetas disponibles y se requieren 13. S cubre las cinco faltantes con $55 MXN. N necesita $96 y deja siete tarjetas adicionales. El costo por pieza cuenta una historia distinta del desembolso.

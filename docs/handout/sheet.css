@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--fg:#182e2a;--rust:#8d380d;--soft:#f0f1e9;--green:#0d5f4b;--line:#d2daca}
+body{background:#fafaf5;margin:0;color:var(--fg);font:16px/1.45 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,90%);margin:auto}
+h1,h2,h3,p,fieldset{margin:0}
+h1{font:normal clamp(2.2rem,4.8vw,4.1rem)/1.03 Georgia,serif;letter-spacing:-.047em;margin-bottom:12px}
+h2,h3{font-size:1.11rem;letter-spacing:-.025em}
+p{max-width:760px}
+a{color:var(--green);text-underline-offset:4px}
+header,nav,.lead,footer,.piece,.fees{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header,footer,.lead{justify-content:space-between}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:.95rem}
+button{color:var(--fg);font-family:inherit;font-size:.93rem;font-weight:600;border-radius:9px;background:white;padding:10px 14px;cursor:pointer;min-height:43px;border:1px solid #a4b5ab;min-width:43px}
+button:hover{background:var(--soft)}
+button[aria-pressed=true],header button{color:white;background:var(--green);border-color:var(--green)}
+header button:hover{background:#174536}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.intro{margin:37px 0 25px}
+.intro p{font-size:1.05rem}
+.rules,.notes,#after{padding:21px 24px;border-radius:13px}
+.rules{background:#e3eddc}
+.rules p{max-width:990px;margin:4px 0 9px}
+.rules b{color:var(--green)}
+.lead{margin:28px 0 2px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.lead h3{font:normal 1.65rem Georgia,serif;letter-spacing:-.034em}
+#progress{font-size:.9rem;color:var(--green);font-weight:600}
+.case{display:grid;grid-template-columns:minmax(155px,.65fr) minmax(285px,1.8fr) auto;gap:15px 24px;align-items:center;border-bottom:1px solid var(--line);padding:20px 0}
+.piece{gap:12px;flex-wrap:nowrap}
+.piece span{color:var(--green);font:700 .84rem Consolas,monospace}
+.piece b{font-weight:500;color:#526452;font-size:.92rem}
+.offers{display:grid;gap:6px;font-size:.96rem}
+.offers b{color:var(--green);margin-right:7px}
+fieldset{padding:0;border:none;display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+legend{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+output:not(:empty){grid-column:1/-1;display:block;background:#fbefdc;color:var(--rust);padding:14px;border-radius:7px;font-weight:600}
+output.ok,#scenario:not(:empty){background:#e2ecda;color:var(--green)}
+.notes,#after{margin:24px 0 12px;background:#eeefe6}
+#after{background:#f3e4c6}
+.fees{margin:16px 0}
+.notes p,.small{max-width:960px}
+.small,footer{font-size:.91rem;color:#526452}
+footer{margin:8px 0 40px;border-block:1px solid var(--line)}
+.paper{display:none}
+@media screen and (max-width:960px){
+ .case{grid-template-columns:1fr 2fr;gap:12px}
+ fieldset{grid-column:2}
+}
+@media screen and (max-width:688px){
+ nav{gap:10px}
+ .case{grid-template-columns:minmax(0,1fr)}
+ fieldset{grid-column:1}
+ .rules,#after,.notes{padding:17px}
+ .fees{gap:7px}
+ button{padding:9px 11px}
+}
+@page{size:letter;margin:14mm 13mm}
+@media print{
+ body{font:10pt/1.26 Arial,sans-serif;background:white;color:black}
+ main{margin:0;width:100%}
+ header{font-size:9pt;padding:0 0 6pt;border-bottom:1pt solid #333}
+ nav,fieldset,#after,output,#progress,footer button,output:not(:empty){display:none!important}
+ h1{font-size:24pt;margin:0 0 4pt}
+ h2,h3{font-size:10.4pt}
+ p,.intro p,.piece b,.piece span,.offers,.small,footer{font-size:9pt}
+ .intro{margin:10pt 0 7pt}
+ .rules,.notes{padding:7pt 9pt;border:1pt solid #999;border-radius:4pt;background:white}
+ .rules p{margin:2pt 0 3pt}
+ .lead{margin:7pt 0 1pt;padding:0 0 3pt}
+ .lead h3{font-size:13pt}
+ .case{grid-template-columns:95pt 1fr;gap:3pt 8pt;padding:6pt 0;break-inside:avoid}
+ .piece,.offers{gap:3pt}
+ .offers{gap:2pt}
+ .notes{margin:9pt 0 4pt}
+ .paper{display:block;margin-top:7pt;font-size:9pt;line-height:1.55}
+ .case .paper{grid-column:2;margin:0}
+ footer{margin:5pt 0 0;padding:5pt 0 0;border-bottom:none;font-weight:400}
+}

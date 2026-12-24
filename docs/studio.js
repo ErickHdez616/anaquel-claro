@@ -332,6 +332,7 @@ function draw(keepPending=false){
   document.documentElement.lang=state.en?"en":"es";
   document.title=tr("Anaquel claro · Taller de compras","Anaquel claro · Restocking workshop");
   $("language").textContent=tr("English","Español");
+  $("practice").href=tr("handout/","handout/?lang=en");
   for(const n of document.querySelectorAll("[data-t]"))n.textContent=n.dataset.t.split("|")[state.en?1:0];
   $("finder").placeholder=tr("Buscar una clave o artículo","Find a code or item");
   $("quoteChoice").replaceChildren();
