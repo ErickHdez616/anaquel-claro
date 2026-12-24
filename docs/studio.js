@@ -64,7 +64,7 @@ function summary(){
   $("demoCase").hidden=state.local;
   const b=result.benchmark;
   const statement=tr(
-    `En ${nf(result.counts.propose+result.counts.defer)} líneas posibles, elegir el menor desembolso por línea cambia ${nf(b.different)} proveedores frente al menor precio unitario. La diferencia de ${mx(b.difference)} MXN es hipotética y las cantidades pueden variar. Se aplica un flete por línea, sin consolidar pedidos.`,
+    `En ${nf(result.counts.propose+result.counts.defer)} líneas posibles, elegir el menor desembolso por línea cambia la elección de proveedor en ${nf(b.different)} artículos frente al menor precio unitario. La diferencia de ${mx(b.difference)} MXN es hipotética y las cantidades pueden variar. Se aplica un flete por línea, sin consolidar pedidos.`,
     `Across ${nf(result.counts.propose+result.counts.defer)} feasible lines, the lowest line total changes ${nf(b.different)} vendor choices relative to the lowest unit price. The MXN ${mx(b.difference)} difference is hypothetical and quantities can differ. Freight applies per line without order consolidation.`);
   $("benchmark").replaceChildren(make("b","",tr("Antes del límite de gasto. ","Before the spending cap. ")),statement);
 }
