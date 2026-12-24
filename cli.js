@@ -5,7 +5,8 @@ const engine=require("./docs/plan.js"), demo=require("./docs/example.js");
 const args=process.argv.slice(2);
 const usage="node cli.js [--stock catalog.csv --offers quotes.csv --cut YYYY-MM-DD --budget CENTS] [--review DAYS] [--out summary|json|csv|sample-stock|sample-offers]";
 function main(){
-  if (args.length===1 && args[0]==="--help") return usage;
+  if (args.length===1 && args[0]==="--help") return usage+
+    "\n--out csv writes the review to stdout. Redirect it to your chosen path. Budget is in MXN cents.";
   const params=new Map(), allowed=["stock","offers","cut","budget","review","out"];
   for (let i=0;i<args.length;i+=2) {
     const name=args[i].slice(2);

@@ -174,18 +174,24 @@ function budgetInput(){
   const [a,b=""]=s.split(".");
   return Number(a)*100+Number(b.padEnd(2,"0"));
 }
+function selectedSettings(){
+  return {cut:$("cut").value,review:Number($("review").value),budget:budgetInput()};
+}
 function notify(text){
   $("message").textContent=text;
   $("message").hidden=!text;
 }
-function syncInputs(){
+function syncInputs(keepPending=false){
+  // Translating the options must not discard edits or bypass the export guard.
+  const review=keepPending?$("review").value:String(result.review);
   $("review").replaceChildren();
   for(const days of [1,3,7,14,28]){
     const option=make("option","",days+tr(days===1?" día":" días",days===1?" day":" days"));
     option.value=days;
     $("review").append(option);
   }
-  $("review").value=String(result.review);
+  $("review").value=review;
+  if(keepPending)return;
   $("budget").value=(result.budget/100).toFixed(2);
   $("cut").value=result.cut;
 }
@@ -195,12 +201,16 @@ function resetListing(){
 }
 function recompute(){
   try{
-    const cfg={...state.config,review:Number($("review").value),budget:budgetInput()};
+    const cfg=selectedSettings();
     const computed=engine.plan(state.stock,state.offers,cfg);
     result=computed;state.config=cfg;
     notify("");$("budget").value=(cfg.budget/100).toFixed(2);
     summary();refreshList();
-  }catch{notify(tr("El presupuesto requiere un número de pesos sin comas con hasta dos decimales. Se conserva el cálculo anterior.","Enter pesos without commas and with up to two decimals. The previous calculation is unchanged."));}
+  }catch(error){
+    notify(error.code==="date"?
+      tr("Verifica la fecha de corte en Cargar CSV. Se conserva el cálculo anterior.","Check the date in Load CSV. The previous calculation is unchanged."):
+      tr("El presupuesto requiere un número de pesos sin comas con hasta dos decimales. Se conserva el cálculo anterior.","Enter pesos without commas and with up to two decimals. The previous calculation is unchanged."));
+  }
 }
 function download(name,content,type="text/csv"){
   const url=URL.createObjectURL(new Blob([content],{type:type+";charset=utf-8"}));
@@ -215,7 +225,7 @@ function loadFiles(){
   }
   $("load").disabled=true;
   Promise.all([a.text(),b.text()]).then(([s,o])=>{
-    const cfg={cut:$("cut").value,review:Number($("review").value),budget:budgetInput()};
+    const cfg=selectedSettings();
     const stock=engine.readCsv(s,engine.STOCK,"stock"),offers=engine.readCsv(o,engine.OFFERS,"offers");
     const computed=engine.plan(stock,offers,cfg);
     result=computed;
@@ -318,7 +328,7 @@ function practice(){
   });
   score();
 }
-function draw(){
+function draw(keepPending=false){
   document.documentElement.lang=state.en?"en":"es";
   document.title=tr("Anaquel claro · Taller de compras","Anaquel claro · Restocking workshop");
   $("language").textContent=tr("English","Español");
@@ -328,10 +338,10 @@ function draw(){
   for(const {id} of trial.notes){
     const opt=make("option","",id);opt.value=id;$("quoteChoice").append(opt);
   }
-  switchTab(state.tab);syncInputs();summary();refreshList();lab();practice();notify("");
+  switchTab(state.tab);syncInputs(keepPending);summary();refreshList();lab();practice();notify("");
 }
 for(const button of document.querySelectorAll("[data-go]"))button.onclick=()=>switchTab(button.dataset.go);
-$("language").onclick=()=>{state.en=!state.en;draw();};
+$("language").onclick=()=>{state.en=!state.en;draw(true);};
 $("run").onclick=recompute;
 $("budget").addEventListener("keydown",e=>{if(e.key==="Enter")recompute();});
 $("finder").oninput=()=>{state.q=$("finder").value;state.key=null;state.page=0;refreshList();};
@@ -345,10 +355,13 @@ $("openFiles").onclick=()=>{
 $("stockExample").onclick=()=>download("stock.csv",engine.writeCsv(sample.stock,engine.STOCK));
 $("offerExample").onclick=()=>download("offers.csv",engine.writeCsv(sample.offers,engine.OFFERS));
 $("export").onclick=()=>{
-  if(Number($("review").value)!==result.review || $("budget").value!==(result.budget/100).toFixed(2)){
+  let cfg;
+  try{cfg=selectedSettings();}catch{cfg=null;}
+  if(!cfg || cfg.cut!==result.cut || cfg.review!==result.review || cfg.budget!==result.budget){
     notify(tr("Recalcula antes de exportar.","Recompute before exporting."));return;
   }
-  download("review-"+result.cut+".csv",engine.exportReview(result));
+  notify("");
+  download(engine.reviewFilename(result),engine.exportReview(result));
 };
 $("load").onclick=loadFiles;
 $("reset").onclick=()=>{

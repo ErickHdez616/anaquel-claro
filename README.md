@@ -58,8 +58,21 @@ node cli.js --stock samples/stock.csv --offers samples/offers.csv --cut 2026-12-
 
 El control pequeño tiene ocho claves. Con **12,500 centavos** debe proponer dos líneas por 12,100 centavos y dejar 400. La interfaz usa pesos y la terminal recibe centavos. Usa `--out sample-stock` o `--out sample-offers` para exportar el catálogo reproducible completo. `--out json` incluye las alternativas y sus motivos de exclusión.
 
+## Comparar dos revisiones
+
+Pulsa **Exportar revisión** antes y después de recalcular al subir el límite a $55,000. En A001, `line_cents` sigue en 5500. Al cambiar `budget_cents` de 1800000 a 5500000, `proposed_cents` pasa de 0 a 5500. Cada fila lleva el corte, el intervalo de revisión, el horizonte y el presupuesto de todo el plan. El filtro de pantalla solo cambia lo que ves.
+
+En la terminal, `--out csv` escribe en la salida estándar. Puedes elegir tus propios nombres al redirigirla. Estos ejemplos usan el catálogo completo.
+
+```sh
+node cli.js --budget 1800000 --review 7 --out csv > "revision-18mil.csv"
+node cli.js --budget 5500000 --review 7 --out csv > "revision-55mil.csv"
+```
+
 ## Quick check in English
 
 Open A001, check the two line totals and raise the spending cap to MXN 55,000. Inspect A004 for a mid-period shortage even though closing stock looks adequate. The [hands-on guide](WORKSHOP.md#english) includes an owner-led handoff, a paper fallback and criteria for deciding whether the worksheet is worth adopting.
+
+Select **Export review** before and after recomputing. Each download covers all items. A001 costs 5500 cents in both files. Raising the cap changes its status from `defer` to `propose`. The [CSV guide](METHOD.md#review-csv) explains the units, filenames and how to rerun the same scenario. The CLI writes CSV to standard output, so you can redirect it to a path of your choice.
 
 Use fictional or approved, de-identified data. The worksheet reads local files in memory, makes no model calls, has no analytics and never contacts suppliers. Downloaded files remain on your own device. Before trying this on a real catalog, review delivery conventions, tax treatment and supplier-level freight.

@@ -20,6 +20,31 @@
 
 La salida identifica propuestas, revisiones, faltantes pospuestos y artículos cubiertos. `line_cents` mantiene el costo comparado, incluso cuando el presupuesto impide elegirlo. Solo `proposed_cents` participa en el total. `requires_human_review` vale `YES` en todas las filas. “Disponible” es el saldo después de la propuesta hipotética.
 
+## CSV de revisión
+
+La interfaz y `node cli.js --out csv` usan el mismo formato. Al descargar, se incluyen todas las claves en orden de prioridad. Estos campos se repiten para que una fila se pueda interpretar por separado.
+
+| Campo | Significado | Ejemplo |
+| --- | --- | ---: |
+| `cut` | Fecha de corte de los datos cargados | 2026-12-01 |
+| `review_days` | Días entre revisiones | 7 |
+| `horizon` | Días de cobertura, incluidos cuatro de entrega y dos de reserva | 13 |
+| `budget_cents` | Límite inicial de todo el plan en centavos de MXN | 1800000 |
+
+Para comprobar el saldo, toma una sola vez el límite y réstale la suma de `proposed_cents`. En la muestra, 1,800,000 menos 1,799,780 deja 220 centavos. La columna `line_cents` también incluye ofertas pospuestas. Si usas un lector previo, selecciona por encabezado porque se agregaron `review_days` y `budget_cents`.
+
+El navegador propone `review-2026-12-01-every7d-MXN18000.00.csv`. El nombre muestra pesos con dos decimales. Para repetir el cálculo necesitas el mismo inventario, las mismas ofertas y los tres valores de entrada. **Recalcular** aplica el presupuesto, el intervalo y la fecha de corte de **Cargar CSV** a los datos que ya están en pantalla. Para cambiar también los datos, elige ambos archivos y pulsa **Calcular** en ese panel. Cambiar de idioma conserva tus ediciones. Si cambias los parámetros, debes actualizar el cálculo antes de exportar. La terminal respeta la ruta que elijas mediante redirección.
+
+## Review CSV
+
+**Export review** and `--out csv` produce the same rows for the same inputs. The suggested filename uses the cut date, review interval and MXN spending cap in pesos. Inside the CSV, `budget_cents` repeats the original cap in integer MXN cents on every row. Subtract the sum of `proposed_cents` from one copy of that cap to reconcile the balance. A deferred item can still have a positive `line_cents` amount.
+
+**Recompute** applies the budget, review interval and date from **Load CSV** to the current dataset. Use **Calculate** inside the import panel to load two new files. Switching languages keeps pending edits. Apply changes to these settings before export.
+
+To replay the sample, use `node cli.js --cut 2026-12-01 --review 7 --budget 1800000 --out csv`. These three inputs correspond to `cut`, `review_days` and `budget_cents`. The derived `horizon` adds six days to the review interval. For other data, supply the original files with `--stock` and `--offers`. Keep headers when importing the review and choose a new path for each redirection. Identical settings on different catalogs can produce the same suggested filename.
+
+[The export tests](checks/review-export.test.js) compare the full CSV text from the CLI and the shared engine for the full sample and the small input files. They also check quoted item names, cent precision, a leap-day cut and the spending total. These checks run locally without a browser.
+
 ## Lo que debe resolver la persona
 
 La regla busca desembolso bajo por línea y prioriza faltantes cercanos. Puede dejar dinero disponible o posponer artículos valiosos. No maximiza margen, utilidad ni surtido conjunto. Una compra consolidada puede cambiar los fletes, descuentos, impuestos y mínimos. Tampoco modelo demanda estacional, promoción, caducidad, capacidad de almacén, devoluciones ni más de un arribo previsto por artículo.

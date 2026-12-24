@@ -13,7 +13,7 @@ Pide al responsable que cuente la última vez que un producto se agotó. Pregunt
 1. Abre A001. Tapa los precios. De nueve tarjetas resta una reservada. Se vende una al día y se quieren cubrir trece días. Faltan cinco.
 2. Calcula el efectivo para cada presentación. Con N salen $96 y con S salen $55. Pide que te expliquen por qué se pueden preferir doce tarjetas si hay una promoción la semana siguiente.
 3. Abre **Ofertas con IA** y lee Q01, Q02 y Q03. Identifica las palabras que respaldan la cantidad y el flete. Prueba la cita engañosa. En Q03 falta el monto del flete. Deja pendiente la nota.
-4. Con las 1,248 claves y el presupuesto original, A001 quedó fuera. Prueba $55,000 en la interfaz. Vuelve al presupuesto anterior. En ningún paso se realizó un pedido.
+4. Con las 1,248 claves y el presupuesto original, A001 quedó fuera. Exporta la revisión, prueba $55,000 en la interfaz y recalcula. Exporta de nuevo. En A001, ¿qué cambió en `budget_cents` y qué quedó igual en `line_cents`? Vuelve al presupuesto anterior. En ningún paso se realizó un pedido.
 
 ## Minutos 20–30 · La persona responsable toma el control
 
@@ -28,7 +28,7 @@ Entrega la pantalla al responsable. Pídele que muestre A004, explique el riesgo
 **[Start the workshop](https://erickhdez616.github.io/anaquel-claro/?lang=en#workshop) · 30 minutes**
 
 - **Five minutes.** Ask the owner to describe the last stockout. How do they distinguish physical stock, reservations and incoming goods? What would they like to decide today?
-- **Fifteen minutes.** Work through A001 together. Nine units minus one reservation leave eight. Thirteen days at one per day means five are missing. Compare MXN 96 and MXN 55, including freight. Discuss why the owner might still prefer the larger pack. Read Q01–Q03 in the AI exercise and identify the missing shipping fee. Try a misleading quote. Raise the spending cap to MXN 55,000, then restore it.
+- **Fifteen minutes.** Work through A001 together. Nine units minus one reservation leave eight. Thirteen days at one per day means five are missing. Compare MXN 96 and MXN 55, including freight. Discuss why the owner might still prefer the larger pack. Read Q01–Q03 in the AI exercise and identify the missing shipping fee. Try a misleading quote. Export the review, raise the spending cap to MXN 55,000, recompute and export again. Compare `budget_cents` and `line_cents` for A001 before restoring the cap.
 - **Ten minutes.** Hand over the controls. Ask the owner to explain the stock gap on A004, find an item with too little demand history and complete the three practice questions unaided.
 - **Paper fallback.** Keep one line per item for physical stock, reservations, arrival day, sales, in-stock days, shortage, pack size and price, minimum and freight. Write down one unanswered question.
 - **Next review.** Compare time, amount errors and unexpected shortages on comparable sets of 20 items. Stop if unclear terms are accepted, reservations are missed or the owner cannot explain the calculation. Record the actual result before making any claim about savings.

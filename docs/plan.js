@@ -195,16 +195,22 @@
   function fromText(stockText,offerText,config) {
     return plan(readCsv(stockText,STOCK,"stock"), readCsv(offerText,OFFERS,"offers"), config);
   }
+  // Name and rows must describe the same calculated plan, never a pending edit.
+  function reviewFilename({cut,review,budget}) {
+    const pesos = Math.floor(budget/100), cents = String(budget%100).padStart(2,"0");
+    return `review-${cut}-every${review}d-MXN${pesos}.${cents}.csv`;
+  }
   function exportReview(result) {
-    const keys = ["cut","horizon","sku","item","status","reason","free","target","need",
+    const keys = ["cut","horizon","review_days","budget_cents","sku","item","status","reason","free","target","need",
       "short_day_zero_based","vendor","packs","units","line_cents","proposed_cents","requires_human_review"];
     const data = result.rows.map(r=>({
-      cut:result.cut,horizon:result.horizon,sku:r.sku,item:r.item,status:r.status,reason:r.reason,
+      cut:result.cut,horizon:result.horizon,review_days:result.review,budget_cents:result.budget,
+      sku:r.sku,item:r.item,status:r.status,reason:r.reason,
       free:r.free,target:r.target,need:r.need,short_day_zero_based:r.shortDay,
       vendor:r.choice?.vendor,packs:r.choice?.packs,units:r.choice?.units,line_cents:r.choice?.total,
       proposed_cents:r.status==="propose"?r.choice.total:0,requires_human_review:"YES"
     }));
     return writeCsv(data,keys);
   }
-  return Object.freeze({plan,fromText,readCsv,writeCsv,exportReview,POLICY,STOCK:Object.freeze(STOCK),OFFERS:Object.freeze(OFFERS)});
+  return Object.freeze({plan,fromText,readCsv,writeCsv,exportReview,reviewFilename,POLICY,STOCK:Object.freeze(STOCK),OFFERS:Object.freeze(OFFERS)});
 });
