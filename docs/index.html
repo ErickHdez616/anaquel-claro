@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Taller bilingüe de compras para pequeños comercios. Compara presentaciones, faltantes, plazos y fletes en tu navegador.">
+<title>Anaquel claro · Taller de compras</title>
+<link href="studio.css" rel="stylesheet">
+<script defer src="plan.js"></script>
+<script defer src="example.js"></script>
+<script defer src="trial.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header class="bar">
+<div class="wrap head">
+<a class="brand" href="./index.html" aria-label="Anaquel claro">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="34" height="34" rx="9" fill="currentColor"/><g fill="#f7faee"><rect x="7" y="8" width="9" height="6"/><rect x="18" y="5" width="9" height="9"/><rect x="7" y="18" width="5" height="9"/><rect x="14" y="18" width="13" height="9"/></g><path stroke="#e6834d" stroke-width="1.8" d="M5 16h24"/></svg>Anaquel claro</a>
+<nav><button id="goPlan" data-go="plan" data-t="Reposición|Restock" aria-pressed="true"></button><button id="goLab" data-go="lab" data-t="Ofertas con IA|AI quotes" aria-pressed="false"></button><button id="goHelp" data-go="help" data-t="Taller|Workshop" aria-pressed="false"></button></nav>
+<div class="tools"><button id="language">English</button><a rel="noreferrer" href="https://github.com/ErickHdez616/anaquel-claro" data-t="Código ↗|Source ↗"></a></div>
+</div>
+</header>
+<main class="wrap">
+<noscript>Activa JavaScript para calcular con datos locales. Enable JavaScript for the local worksheet.</noscript>
+<section id="plan">
+<div class="intro">
+<div><div class="eyebrow" id="mode"></div>
+<h1 data-t="¿Qué hace falta reponer?|What needs restocking?"></h1>
+<p id="windowHint"></p></div>
+<div class="actions"><button id="openFiles" aria-expanded="false" aria-controls="files" data-t="Cargar CSV|Load CSV"></button><button id="export" class="dark" data-t="Exportar revisión ↓|Export review ↓"></button></div></div>
+<aside class="panel" id="files" hidden>
+<h2 data-t="Prueba con dos archivos locales|Test two local files"></h2>
+<p data-t="Usa copias sin datos personales, costos confidenciales ni identificadores reales. Solo archivos UTF-8 con los encabezados del ejemplo y montos en centavos de MXN. Límite de 6 MB por archivo.|Use copies without personal data, confidential prices or real identifiers. Only UTF-8 files with the sample headers and amounts in MXN cents. Maximum 6 MB per file."></p>
+<div class="row"><button id="stockExample" data-t="Inventario de ejemplo ↓|Sample stock ↓"></button><button id="offerExample" data-t="Ofertas de ejemplo ↓|Sample quotes ↓"></button></div>
+<div class="inputs"><label><span data-t="Inventario|Stock"></span><input id="stockFile" type="file" accept=".csv"></label><label><span data-t="Ofertas|Quotes"></span><input id="offerFile" type="file" accept=".csv"></label><label><span data-t="Fecha de corte|As of"></span><input id="cut" type="date"></label><button id="load" class="dark" data-t="Calcular|Calculate"></button><button id="reset" data-t="Restaurar ejemplo|Restore sample"></button></div>
+<p role="status" id="fileStatus"></p>
+</aside>
+<div class="policy">
+<label><span data-t="Presupuesto · MXN|Budget · MXN"></span><input id="budget" inputmode="decimal" type="text" maxlength="14" value="18000.00"></label>
+<label><span data-t="Revisar cada|Review every"></span><select id="review"></select></label>
+<button id="run" class="dark" data-t="Recalcular|Recompute"></button>
+<div class="meter">
+<div class="split"><strong id="spent"></strong><span id="balance"></span></div>
+<progress id="cash" value="0" max="1" aria-label="MXN"></progress>
+</div>
+</div>
+<p id="message" role="status" hidden></p>
+<div id="counts" class="counts" role="group" aria-label="Filtros / Filters"></div>
+<div class="workspace">
+<div class="list">
+<div class="split listtop"><h2 data-t="Artículos|Items"></h2><button class="quiet" id="demoCase" data-t="Explorar A001|Explore A001"></button></div>
+<label><span class="sr" data-t="Busca por clave o nombre|Find a code or item"></span><input id="finder" type="search" autocomplete="off" maxlength="90"></label>
+<div id="items"></div>
+<div class="split turn"><span id="pageText"></span><div class="row"><button id="prev" aria-label="Anterior / Previous">←</button><button id="next" aria-label="Siguiente / Next">→</button></div></div>
+</div>
+<article class="detail" id="detail" aria-live="polite"></article>
+</div>
+<p class="note" id="benchmark"></p>
+</section>
+<section id="lab" hidden>
+<div class="intro"><div><div class="eyebrow" data-t="Ejercicio · extracción con IA|Exercise · AI extraction"></div>
+<h1 data-t="De la oferta a la ficha|From a quote to a record"></h1>
+<p data-t="Una respuesta de IA guardada sobre 18 notas ficticias. Revisa cada cifra en su contexto antes de usarla.|A saved AI response to 18 fictional notes. Check each value in its original context before using it."></p></div>
+<button id="prompt" data-t="Descargar instrucciones ↓|Download prompt ↓"></button></div>
+<div class="labgrid">
+<div class="labpaper">
+<div class="split"><h2 data-t="Oferta original|Original quote"></h2><label><span class="sr" data-t="Nota|Note"></span><select id="quoteChoice"></select></label></div>
+<blockquote id="source"></blockquote>
+<p id="labHint"></p><div id="labVerdict" class="notice"></div>
+<button id="badQuote" data-t="Probar una cita engañosa|Try a misleading quote"></button>
+<p id="labLimit" aria-live="polite"></p></div>
+<div class="labpaper"><h2 data-t="Lo que propuso el asistente|What the assistant proposed"></h2><div id="evidence"></div></div>
+</div><p class="note" id="labNote"></p></section>
+<section id="help" hidden>
+<div class="intro"><div><div class="eyebrow" data-t="Guía de práctica · 30 minutos|Practice guide · 30 minutes"></div>
+<h1 data-t="Comprueba una decisión|Check one decision"></h1>
+<p data-t="Practica con datos de ejemplo. Después enséñale a otra persona cómo resolver el mismo caso sin depender del asistente.|Practice on sample data. Then teach someone how to handle the same case without relying on the assistant."></p></div>
+<a class="button" href="https://github.com/ErickHdez616/anaquel-claro/blob/main/WORKSHOP.md" rel="noreferrer" data-t="Guía completa ↗|Full guide ↗"></a></div>
+<div id="steps"></div><div class="sheet"><h2 data-t="¿Qué harías?|What would you do?"></h2><div id="quiz"></div><output id="score"></output></div></section>
+<footer><span data-t="Cálculo local · sin pedidos ni envíos automáticos|Local calculation · never places or sends an order"></span><span data-t="Proyecto personal con apoyo de IA|AI-assisted personal project"></span></footer>
+</main></body></html>

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "Q01",
+    "pack": 5,
+    "price": 5000,
+    "freight": 500,
+    "min": 1,
+    "lead": 3,
+    "expires": "2026-12-31"
+  },
+  {
+    "id": "Q02",
+    "pack": 12,
+    "price": 9600,
+    "freight": 0,
+    "min": 1,
+    "lead": 2,
+    "expires": "2026-12-31"
+  },
+  {
+    "id": "Q03",
+    "pack": 6,
+    "price": 6400,
+    "freight": null,
+    "min": 1,
+    "lead": 2,
+    "expires": "2026-12-31"
+  },
+  {
+    "id": "Q04",
+    "pack": 4,
+    "price": null,
+    "freight": 2700,
+    "min": 3,
+    "lead": null,
+    "expires": "2026-11-30"
+  },
+  {
+    "id": "Q05",
+    "pack": 25,
+    "price": 123050,
+    "freight": 14000,
+    "min": 2,
+    "lead": 4,
+    "expires": "2026-12-20"
+  },
+  {
+    "id": "Q06",
+    "pack": 8,
+    "price": null,
+    "freight": 0,
+    "min": 2,
+    "lead": 4,
+    "expires": null
+  },
+  {
+    "id": "Q07",
+    "pack": 20,
+    "price": 34000,
+    "freight": 2900,
+    "min": 1,
+    "lead": null,
+    "expires": "2026-12-10"
+  },
+  {
+    "id": "Q08",
+    "pack": 10,
+    "price": null,
+    "freight": null,
+    "min": 1,
+    "lead": 3,
+    "expires": "2026-12-21"
+  },
+  {
+    "id": "Q09",
+    "pack": 7,
+    "price": 9100,
+    "freight": null,
+    "min": null,
+    "lead": 5,
+    "expires": "2026-12-24"
+  },
+  {
+    "id": "Q10",
+    "pack": 12,
+    "price": 18200,
+    "freight": 0,
+    "min": 1,
+    "lead": null,
+    "expires": "2026-12-31"
+  },
+  {
+    "id": "Q11",
+    "pack": 3,
+    "price": null,
+    "freight": 0,
+    "min": 10,
+    "lead": 1,
+    "expires": "2027-01-01"
+  },
+  {
+    "id": "Q12",
+    "pack": 4,
+    "price": 15000,
+    "freight": 0,
+    "min": 2,
+    "lead": 0,
+    "expires": null
+  },
+  {
+    "id": "Q13",
+    "pack": 14,
+    "price": 35000,
+    "freight": 4550,
+    "min": null,
+    "lead": null,
+    "expires": "2026-12-06"
+  },
+  {
+    "id": "Q14",
+    "pack": null,
+    "price": null,
+    "freight": null,
+    "min": null,
+    "lead": null,
+    "expires": null
+  },
+  {
+    "id": "Q15",
+    "pack": 6,
+    "price": 3290,
+    "freight": 1850,
+    "min": 5,
+    "lead": 4,
+    "expires": "2026-12-31"
+  },
+  {
+    "id": "Q16",
+    "pack": null,
+    "price": 50000,
+    "freight": null,
+    "min": null,
+    "lead": null,
+    "expires": "2026-12-23"
+  },
+  {
+    "id": "Q17",
+    "pack": 6,
+    "price": 30000,
+    "freight": 0,
+    "min": 3,
+    "lead": 4,
+    "expires": "2027-01-12"
+  },
+  {
+    "id": "Q18",
+    "pack": 5,
+    "price": 11500,
+    "freight": 3000,
+    "min": 2,
+    "lead": 3,
+    "expires": "2026-12-15"
+  }
+]

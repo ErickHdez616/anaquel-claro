@@ -1,0 +1,9 @@
+sku,item,on_hand,reserved,sold_28,days_in_stock,inbound,arrival
+A001,Tarjeta ilustrada,9,1,28,28,0,
+A002,Libreta de bolsillo,5,2,14,28,5,5
+A003,Vela de viaje,4,1,24,12,0,
+A004,Bolsa de papel,4,1,56,28,26,8
+A005,Estuche azul,6,2,24,28,0,
+A006,Sobre de color,8,1,28,28,5,
+A007,Sello de madera,6,0,22,28,0,
+A008,Llavero de tela,3,4,5,28,0,

@@ -1,0 +1,413 @@
+[
+  {
+    "id": "Q01",
+    "pack": {
+      "v": 5,
+      "q": "Paquete de 5 tarjetas"
+    },
+    "price": {
+      "v": 5000,
+      "q": "MXN 50.00 el paquete"
+    },
+    "freight": {
+      "v": 500,
+      "q": "Envío MXN 5.00 por pedido"
+    },
+    "min": {
+      "v": 1,
+      "q": "Mínimo 1 paquete"
+    },
+    "lead": {
+      "v": 3,
+      "q": "Entrega en 3 días naturales"
+    },
+    "expires": {
+      "v": "2026-12-31",
+      "q": "Válido hasta 2026-12-31"
+    }
+  },
+  {
+    "id": "Q02",
+    "pack": {
+      "v": 12,
+      "q": "Caja con 12 piezas"
+    },
+    "price": {
+      "v": 9600,
+      "q": "Precio por caja MXN 96.00"
+    },
+    "freight": {
+      "v": 0,
+      "q": "Flete incluido"
+    },
+    "min": {
+      "v": 1,
+      "q": "Mínimo una caja"
+    },
+    "lead": {
+      "v": 2,
+      "q": "Entrega en 2 días naturales"
+    },
+    "expires": {
+      "v": "2026-12-31",
+      "q": "Vigencia hasta el 31 de diciembre de 2026"
+    }
+  },
+  {
+    "id": "Q03",
+    "pack": {
+      "v": 6,
+      "q": "Bundle of 6 units"
+    },
+    "price": {
+      "v": 6400,
+      "q": "MXN 64 per bundle"
+    },
+    "freight": null,
+    "min": {
+      "v": 1,
+      "q": "Minimum 1 bundle"
+    },
+    "lead": {
+      "v": 2,
+      "q": "Delivery in 2 calendar days"
+    },
+    "expires": {
+      "v": "2026-12-31",
+      "q": "Offer ends 2026-12-31"
+    }
+  },
+  {
+    "id": "Q04",
+    "pack": {
+      "v": 4,
+      "q": "Estuche con 4 unidades"
+    },
+    "price": null,
+    "freight": {
+      "v": 2700,
+      "q": "Envío por pedido MXN 27.00"
+    },
+    "min": {
+      "v": 3,
+      "q": "Mínimo 3 estuches"
+    },
+    "lead": null,
+    "expires": {
+      "v": "2026-11-30",
+      "q": "Cotización válida al 30/11/2026"
+    }
+  },
+  {
+    "id": "Q05",
+    "pack": {
+      "v": 25,
+      "q": "Paquete de 25 unidades"
+    },
+    "price": {
+      "v": 123050,
+      "q": "Paquete de 25 unidades por MXN 1,230.50"
+    },
+    "freight": {
+      "v": 14000,
+      "q": "Envío total fijo MXN 140"
+    },
+    "min": {
+      "v": 2,
+      "q": "Pedir mínimo 2 paquetes"
+    },
+    "lead": {
+      "v": 4,
+      "q": "Entrega en 4 días naturales"
+    },
+    "expires": {
+      "v": "2026-12-20",
+      "q": "Vence 2026-12-20"
+    }
+  },
+  {
+    "id": "Q06",
+    "pack": {
+      "v": 8,
+      "q": "Caja de 8"
+    },
+    "price": null,
+    "freight": {
+      "v": 0,
+      "q": "Envío incluido"
+    },
+    "min": {
+      "v": 2,
+      "q": "Pedido mínimo 2 cajas"
+    },
+    "lead": {
+      "v": 4,
+      "q": "Entrega en 4 días naturales"
+    },
+    "expires": null
+  },
+  {
+    "id": "Q07",
+    "pack": {
+      "v": 20,
+      "q": "Lote de 20 piezas"
+    },
+    "price": {
+      "v": 34000,
+      "q": "corregido y vigente por lote MXN 340.00"
+    },
+    "freight": {
+      "v": 2900,
+      "q": "Flete fijo MXN 29"
+    },
+    "min": {
+      "v": 1,
+      "q": "Compra mínima 1 lote"
+    },
+    "lead": null,
+    "expires": {
+      "v": "2026-12-10",
+      "q": "Hasta 2026-12-10"
+    }
+  },
+  {
+    "id": "Q08",
+    "pack": {
+      "v": 10,
+      "q": "10 per pack"
+    },
+    "price": null,
+    "freight": null,
+    "min": {
+      "v": 1,
+      "q": "Minimum 1 pack"
+    },
+    "lead": {
+      "v": 3,
+      "q": "Arrives in 3 calendar days"
+    },
+    "expires": {
+      "v": "2026-12-21",
+      "q": "Valid through December 21, 2026"
+    }
+  },
+  {
+    "id": "Q09",
+    "pack": {
+      "v": 7,
+      "q": "Caja de 7 piezas"
+    },
+    "price": {
+      "v": 9100,
+      "q": "MXN 91 la caja"
+    },
+    "freight": null,
+    "min": null,
+    "lead": {
+      "v": 5,
+      "q": "Entrega en 5 días naturales"
+    },
+    "expires": {
+      "v": "2026-12-24",
+      "q": "Vigente hasta 2026-12-24"
+    }
+  },
+  {
+    "id": "Q10",
+    "pack": {
+      "v": 12,
+      "q": "12 per carton"
+    },
+    "price": {
+      "v": 18200,
+      "q": "MXN 182 per carton"
+    },
+    "freight": {
+      "v": 0,
+      "q": "Shipping included"
+    },
+    "min": {
+      "v": 1,
+      "q": "No minimum order"
+    },
+    "lead": null,
+    "expires": {
+      "v": "2026-12-31",
+      "q": "Valid through 2026-12-31"
+    }
+  },
+  {
+    "id": "Q11",
+    "pack": {
+      "v": 3,
+      "q": "Empaque de 3 piezas"
+    },
+    "price": null,
+    "freight": {
+      "v": 0,
+      "q": "Flete incluido"
+    },
+    "min": {
+      "v": 10,
+      "q": "Mínimo 10 empaques"
+    },
+    "lead": {
+      "v": 1,
+      "q": "Entrega en 1 día natural"
+    },
+    "expires": {
+      "v": "2027-01-01",
+      "q": "Vigente al 2027-01-01"
+    }
+  },
+  {
+    "id": "Q12",
+    "pack": {
+      "v": 4,
+      "q": "4 unidades por caja"
+    },
+    "price": {
+      "v": 15000,
+      "q": "MXN 150 por caja"
+    },
+    "freight": {
+      "v": 0,
+      "q": "Transporte fijo MXN 0"
+    },
+    "min": {
+      "v": 2,
+      "q": "Mínimo 2 cajas"
+    },
+    "lead": {
+      "v": 0,
+      "q": "Entrega el mismo día"
+    },
+    "expires": null
+  },
+  {
+    "id": "Q13",
+    "pack": {
+      "v": 14,
+      "q": "box of 14"
+    },
+    "price": {
+      "v": 35000,
+      "q": "MXN 350 per box of 14"
+    },
+    "freight": {
+      "v": 4550,
+      "q": "Fixed freight MXN 45.50 per order"
+    },
+    "min": null,
+    "lead": null,
+    "expires": {
+      "v": "2026-12-06",
+      "q": "Valid until 2026-12-06"
+    }
+  },
+  {
+    "id": "Q14",
+    "pack": null,
+    "price": null,
+    "freight": null,
+    "min": null,
+    "lead": null,
+    "expires": null
+  },
+  {
+    "id": "Q15",
+    "pack": {
+      "v": 6,
+      "q": "cada paquete con 6 piezas"
+    },
+    "price": {
+      "v": 3290,
+      "q": "Precio con impuestos por paquete MXN 32.90"
+    },
+    "freight": {
+      "v": 1850,
+      "q": "Costo de envío fijo MXN 18.50"
+    },
+    "min": {
+      "v": 5,
+      "q": "Compra mínima de 5 paquetes"
+    },
+    "lead": {
+      "v": 4,
+      "q": "Entrega en 4 días naturales"
+    },
+    "expires": {
+      "v": "2026-12-31",
+      "q": "Vigente del 01/12/2026 al 31/12/2026"
+    }
+  },
+  {
+    "id": "Q16",
+    "pack": null,
+    "price": {
+      "v": 50000,
+      "q": "Costo por bulto MXN 500.00"
+    },
+    "freight": null,
+    "min": null,
+    "lead": null,
+    "expires": {
+      "v": "2026-12-23",
+      "q": "Vigencia hasta 2026-12-23"
+    }
+  },
+  {
+    "id": "Q17",
+    "pack": {
+      "v": 6,
+      "q": "Seis piezas por paquete"
+    },
+    "price": {
+      "v": 30000,
+      "q": "Precio cerrado de MXN 300.00 por paquete"
+    },
+    "freight": {
+      "v": 0,
+      "q": "El envío está incluido"
+    },
+    "min": {
+      "v": 3,
+      "q": "se requieren 3 paquetes como mínimo"
+    },
+    "lead": {
+      "v": 4,
+      "q": "entrega en cuatro días naturales"
+    },
+    "expires": {
+      "v": "2027-01-12",
+      "q": "Vigente hasta el 12 de enero de 2027"
+    }
+  },
+  {
+    "id": "Q18",
+    "pack": {
+      "v": 5,
+      "q": "Pack of 5"
+    },
+    "price": {
+      "v": 11500,
+      "q": "Standard price MXN 115.00 per pack"
+    },
+    "freight": {
+      "v": 3000,
+      "q": "Flat freight MXN 30.00"
+    },
+    "min": {
+      "v": 2,
+      "q": "Minimum order 2 packs"
+    },
+    "lead": {
+      "v": 3,
+      "q": "Arrival in 3 calendar days"
+    },
+    "expires": {
+      "v": "2026-12-15",
+      "q": "Quote valid through 2026-12-15"
+    }
+  }
+]
