@@ -1,0 +1,38 @@
+<svg viewBox="0 0 390 510" width="390" height="510" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <pattern id="halftone" width="4.8" height="4.8" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><circle cx="2" cy="2" r="1.13" fill="#402540" opacity=".32"/></pattern>
+  <filter id="tooth"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+  <linearGradient id="flat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".16"/><stop offset=".4" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#49163c" stop-opacity=".11"/></linearGradient>
+ </defs>
+ <rect width="390" height="510" fill="#ffc92e"/>
+
+<g fill="#ff4617">
+<path d="M0 510V242q39 23 47 83C78 260 105 274 130 309c44-25 114-26 144-15 27-39 65-53 116-37v253Z"/>
+<circle cx="122" cy="225" r="111"/><circle cx="281" cy="250" r="98"/>
+</g>
+<path fill="#ff722c" d="M18 209Q80 100 208 191q-9-72-82-72T18 209ZM211 186q59-42 155 31q-21-60-70-58t-85 27Z"/>
+<g stroke="#003e39" stroke-linecap="round" fill="none" stroke-width="8"><path d="M98 118Q188 93 251 37M268 176C262 115 198 103 176 92"/></g>
+<g fill="#006449">
+<path d="M173 91Q203-3 331 17T192 93Z"/>
+<path d="M162 99Q106-3 19 26Q62 126 162 99ZM263 147Q270 33 378 63q-7 86-115 84Z"/>
+<path d="M159 96Q157 168 67 155Q78 91 159 96Z"/>
+</g>
+<path d="M38 38Q101 52 158 96M216 75Q259 50 307 35M280 129L354 76" stroke="#e3f78a" fill="none" stroke-width="3"/>
+<path fill="url(#halftone)" d="M17 230q82 103 207 16q-13 110-123 83Q38 320 17 230ZM279 278q80 10 101-59v231H267Z"/>
+<g fill="#fbffd8" transform="translate(266 162)">
+<path id="b" d="M0 4Q-40-5-31-20Q-23-36 0-6Q-10-52 15-44Q33-38 9-6Q53-28 56-5Q55 12 16 9Q48 42 22 47Q4 49 3 15Q-19 60-35 38Q-44 23 0 4Z"/>
+<circle fill="#ffbc25" r="12"/>
+</g>
+<g transform="translate(131 118) scale(.59)"><path fill="#f8ffcf" d="M0 4Q-40-5-31-20Q-23-36 0-6Q-10-52 15-44Q33-38 9-6Q53-28 56-5Q55 12 16 9Q48 42 22 47Q4 49 3 15Q-19 60-35 38Q-44 23 0 4Z"/><circle fill="#ffbc25" r="13"/></g>
+<g transform="translate(159,364) rotate(12)">
+<circle fill="#fd471b" stroke="#ffce3b" stroke-width="11" r="124"/>
+<circle fill="#fff9da" r="110"/>
+<g fill="#ff8f0d"><path transform="rotate(0)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/><path transform="rotate(40)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/><path transform="rotate(80)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/><path transform="rotate(120)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/><path transform="rotate(160)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/><path transform="rotate(200)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/><path transform="rotate(240)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/><path transform="rotate(280)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/><path transform="rotate(320)" d="M5 16Q7 5 16 9L93 40Q103 46 98 54A109 109 0 0 1 45 94Q34 100 31 91Z"/></g>
+<circle r="13" fill="#fff4be"/>
+</g>
+<path fill="#00463b" d="M300 510c-10-80 36-131 90-145v145Z"/>
+<path d="m329 493 48-97" stroke="#d3fa94" stroke-width="3" fill="none"/>
+
+ <rect width="390" height="510" fill="url(#flat)"/>
+ <rect width="390" height="510" filter="url(#tooth)" opacity=".19" style="mix-blend-mode:multiply"/>
+</svg>

@@ -1,13 +1,13 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const engine=window.Anaquel;
-const demo=window.AnaquelExample;
+const catalog=window.AnaquelExample;
 const trial=window.OfferExercise;
-const sample=demo.make();
+const sample=catalog.make();
 const tr=(es,en)=>state.en?en:es;
 const state={en:new URLSearchParams(location.search).get("lang")==="en",
   tab:({lab:"lab",workshop:"help"})[location.hash.slice(1)] || "plan",
-  local:false,stock:sample.stock,offers:sample.offers,config:{...demo.options},page:0,
+  local:false,stock:sample.stock,offers:sample.offers,config:{...catalog.options},page:0,
   filter:"all",key:"A001",q:"",quote:0,mislead:false,answers:[-1,-1,-1]};
 let result=engine.plan(state.stock,state.offers,state.config);
 const pageSize=5;
@@ -44,14 +44,28 @@ function reason(r){
   };
   return reasonText[r.reason];
 }
-function switchTab(tab){
+const publicSections=Object.freeze({"lab": "lab", "workshop": "help"});
+function currentSection(){
+ const hash=location.hash.slice(1);
+ return Object.hasOwn(publicSections,hash)?publicSections[hash]:"plan";
+}
+window.addEventListener("hashchange",()=>switchTab(currentSection(),false));
+function switchTab(tab,sync=true){
+ if(sync){
+  const section=Object.keys(publicSections).find(name=>publicSections[name]===tab)||"plan";
+  if(section!==location.hash.slice(1)&&(location.hash||section!=="plan")){
+    try{ history.replaceState(history.state,"","#"+section); }
+    catch{ location.hash=section; }
+  }
+ }
   if(!["plan","lab","help"].includes(tab))tab="plan";
   state.tab=tab;
+  $("counterStage").hidden=state.local||tab!=="plan";
   for(const sect of ["plan","lab","help"]) $(sect).hidden=tab!==sect;
   document.querySelectorAll("[data-go]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.go===tab)));
 }
 function summary(){
-  $("mode").textContent=tr(state.local?"Archivos locales":"Ejemplo ficticio",state.local?"Local files":"Fictional sample")+
+  $("mode").textContent=tr(state.local?"Archivos locales":"Catálogo inicial",state.local?"Local files":"Base catalog")+
     "  ·  "+result.cut+"   /   "+nf(result.rows.length)+" "+tr("artículos","items");
   $("windowHint").textContent=tr(
     `Cobertura de ${result.horizon} días. Incluye 4 de entrega, ${result.review} entre revisiones y 2 de reserva.`,
@@ -62,6 +76,12 @@ function summary(){
   $("cash").value=result.spend;
   $("cash").setAttribute("aria-label",tr("Presupuesto utilizado en centavos","Budget used in cents"));
   $("demoCase").hidden=state.local;
+  $("counterStage").hidden=state.local||state.tab!=="plan";
+  const intro=$("plan").querySelector(".intro h1,.intro h2");
+  if(intro&&intro.tagName!==(state.local?"H1":"H2")){
+    const title=document.createElement(state.local?"h1":"h2");
+    title.dataset.t=intro.dataset.t;title.textContent=intro.textContent;intro.replaceWith(title);
+  }
   const b=result.benchmark;
   const statement=tr(
     `En ${nf(result.counts.propose+result.counts.defer)} líneas posibles, elegir el menor desembolso por línea cambia la elección de proveedor en ${nf(b.different)} artículos frente al menor precio unitario. La diferencia de ${mx(b.difference)} MXN es hipotética y las cantidades pueden variar. Se aplica un flete por línea, sin consolidar pedidos.`,
@@ -85,7 +105,7 @@ const badge=status=>make("span","badge "+status,status==="covered"?tr("Cubierto"
 function details(r){
   const article=$("detail");
   article.replaceChildren();
-  if(!r){article.append(make("p","",tr("Sin coincidencias. Prueba con otra clave o cambia el filtro.","No matches. Try another code or filter.")));return;}
+  if(!r){article.append(make("p","",tr("No hay artículos con esa clave y ese filtro.","No items match this code and filter.")));return;}
   const top=make("div","split");
   top.append(make("span","code",r.sku+"   /   "+tr("FICHA DE COMPRA","RESTOCK REVIEW")),badge(r.status));
   article.append(top,make("h2","",itemName(r)));
@@ -262,19 +282,19 @@ function lab(){
   $("labVerdict").textContent=unknown?tr(`Datos pendientes de confirmar · ${unknown}. Mantén esta nota fuera de la tabla de ofertas.`,`Unconfirmed fields · ${unknown}. Keep this note out of the quote table.`):
     tr("Los seis campos tienen valor. Comprueba el significado de las citas, impuestos, vigencia y disponibilidad antes de transcribirlos.",
     "All six fields have values. Check the meaning of the quotes, tax, validity and availability before transcribing them.");
-  $("badQuote").textContent=state.mislead?tr("Volver a la extracción original","Restore original response"):tr("Probar una cita engañosa","Try a misleading quote");
+  $("badQuote").textContent=state.mislead?tr("Volver a la extracción original","Restore original response"):tr("Ver cita fuera de contexto","Find the misplaced quote");
   $("labLimit").textContent=state.mislead?
     tr("Cambié una cita en Q01. El 5 es correcto. La frase “3 días naturales” solo explica el plazo. Un cotejo literal pasa por alto el error. La ficha original sigue intacta.",
       "One quote in Q01 was changed. The 5 is correct. The phrase “3 días naturales” only supports a lead time. Literal matching misses that mistake. The original record is unchanged."):"";
   $("labNote").textContent=tr(
-    "El ejercicio compara 108 campos con una clave fija. Hubo 83 valores con una cita presente y 25 abstenciones correctas. Solo 6 de las 18 notas tenían los seis datos. Es una muestra diseñada para practicar, sin modelo en vivo ni conexión al inventario.",
-    "The exercise checks 108 fields against a fixed answer key. There were 83 matching values with a quote present and 25 correct abstentions. Only 6 of 18 notes had all six fields. This is a teaching sample, with no live model or connection to inventory.");
+    "Cotejé 108 campos con una clave de referencia. Hubo 83 valores con una cita presente y 25 abstenciones correctas. Solo 6 de las 18 notas tenían los seis datos. Las respuestas guardadas se revisan por separado del inventario.",
+    "I checked 108 fields against a fixed reference. There were 83 matching values with a quote present and 25 correct abstentions. Only 6 of 18 notes had all six fields. These saved readings are separate from the inventory.");
 }
 function practice(){
   const steps=[
     ["01 · 5 min",tr("Escucha primero","Listen first"),
-      tr("Pregunta qué se agotó la última semana y cómo saben si un pedido ya viene en camino. Acuerda una clave de prueba.",
-        "Ask what sold out last week and how the owner checks incoming shipments. Pick one test item together."),"A001"],
+      tr("Pregunta qué se agotó la última semana y cómo saben si un pedido ya viene en camino. Elijan una clave del catálogo.",
+        "Ask what sold out last week and how the owner checks incoming shipments. Pick one item together."),"A001"],
     ["02 · 15 min",tr("Comprueba el precio","Check the price"),
       tr("Para A001, resta los apartados y cubre 13 días. Compara el costo de dos empaques diferentes. Comprueba Q01 y Q02 en las notas.",
         "For A001, subtract reservations and cover 13 days. Compare two pack sizes. Check notes Q01 and Q02."),"Q01"],
@@ -289,11 +309,11 @@ function practice(){
       if(code==="Q01"){state.quote=0;state.mislead=false;lab();switchTab("lab");}
       else{
         if(state.local) {
-          open.textContent=tr("Restaura el ejemplo en Cargar CSV","Restore the sample in Load CSV");
+          open.textContent=tr("Restaura el catálogo en Cargar CSV","Restore the catalog under Load CSV");
           return;
         }
-        state.config={...demo.options};
-        result=engine.plan(sample.stock,sample.offers,demo.options);
+        state.config={...catalog.options};
+        result=engine.plan(sample.stock,sample.offers,catalog.options);
         resetListing();state.key=code;refreshList();switchTab("plan");
       }
       document.querySelector("nav button[aria-pressed=true]").focus();
@@ -314,8 +334,8 @@ function practice(){
     const complete=state.answers.every(v=>v!==-1);
     $("score").textContent=tr(`${correct} de 3 correctas. `,`${correct} of 3 correct. `)+
       (correct===3?tr("Explica una decisión con tus propias palabras.","Explain one decision in your own words."):
-      complete?tr("Revisa los ejemplos y vuelve a intentar.","Revisit the examples and try again."):
-        tr("Puedes practicar sin guardar datos.","Practice without saving any data."));
+      complete?tr("Revisa el costo por paquete y la fecha de llegada.","Check the pack cost and the arrival date."):
+        tr("Quedan decisiones pendientes.","Some decisions are still open."));
   };
   $("quiz").replaceChildren();
   qs.forEach(([q,answers],i)=>{
@@ -366,7 +386,7 @@ $("export").onclick=()=>{
 };
 $("load").onclick=loadFiles;
 $("reset").onclick=()=>{
-  Object.assign(state,{local:false,stock:sample.stock,offers:sample.offers,config:{...demo.options}});
+  Object.assign(state,{local:false,stock:sample.stock,offers:sample.offers,config:{...catalog.options}});
   result=engine.plan(state.stock,state.offers,state.config);
   $("stockFile").value="";$("offerFile").value="";$("fileStatus").textContent="";
   resetListing();
@@ -375,3 +395,35 @@ $("prompt").onclick=()=>download("instructions-es.txt",trial.prompt+"\n\n"+JSON.
 $("quoteChoice").onchange=()=>{state.quote=$("quoteChoice").selectedIndex;state.mislead=false;lab();};
 $("badQuote").onclick=()=>{state.quote=0;state.mislead=!state.mislead;lab();};
 draw();
+
+
+// Model a single product independently of the store's shared spending limit.
+let restock=5;
+function shelf(){
+ const plan=catalog.options, stock={...sample.stock[0],on_hand:14-restock};
+ const choice=engine.plan([stock],sample.offers.filter(o=>o.sku===stock.sku),plan).rows[0];
+
+ $('needQty').textContent=nf(restock);
+ const owner=document.activeElement;
+ $('fewer').disabled=restock<=1;
+ $('extra').disabled=restock>=12;
+ if(owner===$('extra')&&owner.disabled)$('fewer').focus({preventScroll:true});
+ if(owner===$('fewer')&&owner.disabled)$('extra').focus({preventScroll:true});
+ $('counterStage').dataset.win=choice.choice?.vendor||'';
+ for(const el of document.querySelectorAll('[data-label]'))el.setAttribute('aria-label',el.dataset.label.split('|')[state.en?1:0]);
+ for(const item of choice.alternatives){
+   const v=item.vendor;
+   $('vendor'+v).textContent=[item.packs,' × ',item.pack, tr(' tarjetas',' cards')].join('');
+   $('cost'+v).textContent=item.reason?tr('Llega tarde','Arrives late'):mx(item.total)+' MXN';
+ }
+ $('low').textContent=choice.choice?tr('Menor gasto con envío','Lowest cost with shipping')+' · '+mx(choice.choice.total)+' MXN':tr('Ningún paquete llega a tiempo.','Neither pack arrives in time.');
+}
+$('fewer').onclick=()=>{if(restock>1)restock--;shelf()};
+$('extra').onclick=()=>{if(restock<12)restock++;shelf()};
+$('language').addEventListener('click',shelf);
+function enterSheet(){
+ if(state.tab==='plan')$('plan').scrollIntoView({block:'start'});
+}
+$('goPlan').addEventListener('click',enterSheet);
+$('sheetOpen').addEventListener('click',()=>{$('plan').focus({preventScroll:true})});
+shelf();

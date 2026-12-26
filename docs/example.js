@@ -1,4 +1,4 @@
-/* Reproducible exercise data. No live feed and no account required. */
+/* Seed catalog. Values are generated deterministically. */
 (function (root, factory) {
   "use strict";
   if (typeof module === "object" && module.exports) module.exports = factory();

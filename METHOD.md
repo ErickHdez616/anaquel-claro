@@ -2,13 +2,13 @@
 
 ## Datos
 
-- [Inventario de prueba](samples/stock.csv) con una fila por clave. `on_hand` es el conteo físico que incluye las piezas reservadas. `reserved` son compromisos previos. `sold_28` son unidades vendidas durante los 28 días anteriores. `days_in_stock` cuenta cuántos de esos días hubo existencias.
+- [Inventario inicial](samples/stock.csv) con una fila por clave. `on_hand` es el conteo físico que incluye las piezas reservadas. `reserved` son compromisos previos. `sold_28` son unidades vendidas durante los 28 días anteriores. `days_in_stock` cuenta cuántos de esos días hubo existencias.
 - `inbound` indica unidades confirmadas en tránsito. `arrival` es el número de días hasta el arribo, con 0 para el inicio de hoy. Si no hay tránsito, deja la fecha relativa vacía. Una cantidad positiva sin fecha se remite a revisión.
-- [Ofertas de prueba](samples/offers.csv) con una fila por combinación de `sku` y `vendor`. `pack` indica piezas por empaque. `min_packs` es el mínimo en empaques. `pack_cents` y `freight_cents` representan importes finales de cada empaque y un flete fijo para la línea, en centavos de MXN. `lead` indica días naturales hasta recibir la compra. `valid_from` y `valid_to` son fechas inclusivas para ordenar.
+- [Ofertas iniciales](samples/offers.csv) con una fila por combinación de `sku` y `vendor`. `pack` indica piezas por empaque. `min_packs` es el mínimo en empaques. `pack_cents` y `freight_cents` representan importes finales de cada empaque y un flete fijo para la línea, en centavos de MXN. `lead` indica días naturales hasta recibir la compra. `valid_from` y `valid_to` son fechas inclusivas para ordenar.
 - Usa cifras enteras sin separador de millares. Las fechas siguen AAAA-MM-DD. Claves y proveedores empiezan por una letra mayúscula. Pueden incluir letras mayúsculas sin acento, números, guion y guion bajo. Longitud máxima de 24 caracteres.
 - CSV con coma, UTF-8 y cabecera exacta. Las comillas dobles se duplican dentro de campos entrecomillados. Se rechazan saltos de línea dentro de campos, columnas adicionales, encabezados ambiguos y filas duplicadas. Interfaz y terminal admiten hasta 6 MB por archivo, 15,000 productos y 60,000 ofertas.
 
-## Política que elegí para el ejercicio
+## Política que elegí para las compras
 
 1. Resto reservas al inventario físico. Si el resultado es negativo, el arribo no tiene fecha o hay menos de 21 días de inventario observado, pido revisar antes de proponer compras.
 2. El horizonte H suma cuatro días máximos de entrega, dos días de colchón y el intervalo hasta la siguiente revisión. Cuento desde el inicio del día 0 hasta el final del día H−1.
@@ -24,7 +24,7 @@ La salida identifica propuestas, revisiones, faltantes pospuestos y artículos c
 
 La interfaz y `node cli.js --out csv` usan el mismo formato. Al descargar, se incluyen todas las claves en orden de prioridad. Estos campos se repiten para que una fila se pueda interpretar por separado.
 
-| Campo | Significado | Ejemplo |
+| Campo | Significado | Valor |
 | --- | --- | ---: |
 | `cut` | Fecha de corte de los datos cargados | 2026-12-01 |
 | `review_days` | Días entre revisiones | 7 |
@@ -41,20 +41,20 @@ El navegador propone `review-2026-12-01-every7d-MXN18000.00.csv`. El nombre mues
 
 **Recompute** applies the budget, review interval and date from **Load CSV** to the current dataset. Use **Calculate** inside the import panel to load two new files. Switching languages keeps pending edits. Apply changes to these settings before export.
 
-To replay the sample, use `node cli.js --cut 2026-12-01 --review 7 --budget 1800000 --out csv`. These three inputs correspond to `cut`, `review_days` and `budget_cents`. The derived `horizon` adds six days to the review interval. For other data, supply the original files with `--stock` and `--offers`. Keep headers when importing the review and choose a new path for each redirection. Identical settings on different catalogs can produce the same suggested filename.
+To review the initial catalog, use `node cli.js --cut 2026-12-01 --review 7 --budget 1800000 --out csv`. These three inputs correspond to `cut`, `review_days` and `budget_cents`. The derived `horizon` adds six days to the review interval. For other data, supply the original files with `--stock` and `--offers`. Keep headers when importing the review and choose a new path for each redirection. Identical settings on different catalogs can produce the same suggested filename.
 
-[The export tests](checks/review-export.test.js) compare the full CSV text from the CLI and the shared engine for the full sample and the small input files. They also check quoted item names, cent precision, a leap-day cut and the spending total. These checks run locally without a browser.
+[The export checks](checks/review-export.test.js) compare the full CSV text from the CLI and the shared engine for the full catalog and the small input files. They also check quoted item names, cent precision, a leap-day cut and the spending total. These checks run locally without a browser.
 
 ## Lo que debe resolver la persona
 
 La regla busca desembolso bajo por línea y prioriza faltantes cercanos. Puede dejar dinero disponible o posponer artículos valiosos. No maximiza margen, utilidad ni surtido conjunto. Una compra consolidada puede cambiar los fletes, descuentos, impuestos y mínimos. Tampoco modelo demanda estacional, promoción, caducidad, capacidad de almacén, devoluciones ni más de un arribo previsto por artículo.
 
-Si el proveedor maneja plazos hábiles o costos por pedido consolidado, acuerda otra regla antes de usar la tabla. El ejemplo permite datos locales para práctica. Usa solamente datos desidentificados con autorización. Verifica que no queden copias sensibles en descargas.
+Si el proveedor maneja plazos hábiles o costos por pedido consolidado, acuerda otra regla antes de usar la tabla. Usa solamente datos desidentificados con autorización. Verifica que no queden copias sensibles en descargas.
 
 ## Evaluación de la lectura con IA
 
 `node lab/grade.js` usa la respuesta guardada. Para contrastar otro intento sobre las mismas notas, guarda el arreglo JSON con las claves exactas en `local/attempt.json` y ejecuta `node lab/grade.js local/attempt.json --details`. Crea `local` primero. El código de salida es 0 con coincidencias completas, 1 con diferencias o citas ausentes y 2 con un error de formato.
 
-El verificador comprueba ID, campos, valores, abstenciones y presencia de cada cita en el texto de su nota. Una coincidencia literal puede referirse a otro concepto. No extrapoles los resultados a proveedores reales. La clave está diseñada solo para este ejercicio. Quien generó las notas y su clave diseñó también el ejercicio, por lo que solo la respuesta se obtuvo sin acceso a la clave. Las notas se crearon con apoyo de IA. La repetición con otro modelo puede arrojar resultados distintos.
+El verificador comprueba ID, campos, valores, abstenciones y presencia de cada cita en el texto de su nota. Una coincidencia literal puede referirse a otro concepto. No extrapoles los resultados a proveedores reales. Preparé las notas y su clave en la misma etapa. El asistente que hizo la lectura no tuvo acceso a esta última. Las notas se crearon con apoyo de IA. La repetición con otro modelo puede arrojar resultados distintos.
 
-Para reconstruir el material de la interfaz después de un cambio deliberado en el ejercicio ejecuta `node lab/freeze.js`. Esto vuelve a generar `docs/trial.js`. El tablero de inventario lee sus propias filas estructuradas. No ingiere automáticamente la salida del asistente.
+Para reconstruir el material de la interfaz después de un cambio en las notas ejecuta `node lab/freeze.js`. Esto vuelve a generar `docs/trial.js`. El tablero de inventario lee sus propias filas estructuradas. No ingiere automáticamente la salida del asistente.

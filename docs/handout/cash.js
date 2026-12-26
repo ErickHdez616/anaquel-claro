@@ -1,5 +1,5 @@
 /* Independent cash comparison, after the shortage and lead time are known.
-   All six records and both vendors are fictional. */
+   The worksheet defines six records and two supplier codes. */
 (function(scope){
   'use strict';
   const rows=[
